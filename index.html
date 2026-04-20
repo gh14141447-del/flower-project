@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily Vibration - Real-time AI</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* 꽃 애니메이션 캔버스 */
+        #flowerCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 웹캠 영상 (좌측 상단 고정) */
+        #webcam {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 240px;
+            height: 180px;
+            object-fit: cover;
+            transform: scaleX(-1);
+            /* 거울 모드 */
+            z-index: 10;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        /* 안내 UI (하단 중앙) */
+        #ui-container {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            padding: 15px 40px;
+            border-radius: 50px;
+            /* 더 부드러운 라운드 */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        #status {
+            margin-top: 5px;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="flowerCanvas"></canvas>
+
+    <video id="webcam" autoplay playsinline></video>
+
+    <div id="ui-container">
+        <h1>Hand Interaction</h1>
+        <div id="status">상태: 시스템 로드 중...</div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
